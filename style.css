@@ -1,0 +1,402 @@
+/* Reset e configurações globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* Container principal */
+.main-container {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('dolollomitas.jpg') center/cover no-repeat fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* Cabeçalho */
+.header {
+    text-align: center;
+    margin-bottom: clamp(12px, 3vh, 36px);
+    animation: fadeInDown 1s ease-out;
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 1.2vw, 16px);
+}
+
+.logo {
+    width: clamp(120px, 50vw, 360px);
+    height: auto;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+    
+    margin-top: 20px;
+    
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #ffffff;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Oculta elementos vazios para evitar espaçamento desnecessário sob a logo */
+.main-title:empty,
+.subtitle:empty {
+    display: none;
+}
+
+/* Seção do contador */
+.countdown-section {
+    margin-bottom: 80px;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.countdown-container {
+    display: flex;
+    gap: clamp(24px, 4vw, 48px);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.countdown-circle {
+    width: clamp(110px, 12vw, 160px);
+    height: clamp(110px, 12vw, 160px);
+    border: 3px solid #5aac43;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(90, 172, 67, 0.3);
+}
+
+.countdown-circle:hover {
+    transform: scale(1.05);
+    border-color: #ffffff;
+    box-shadow: 0 12px 40px rgba(90, 172, 67, 0.5);
+}
+
+.countdown-number {
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.countdown-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+/* Seção Coming Soon */
+.coming-soon-section {
+    text-align: center;
+    margin-bottom: 30px;
+    max-width: 100%;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.coming-soon-title {
+    font-size: clamp(2.4rem, 9vw, 6rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.coming-soon-description {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #ffffff;
+    opacity: 0.9;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Ícone decorativo */
+.decorative-icon {
+    margin: clamp(20px, 6vh, 60px) 0;
+    animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.decorative-icon i {
+    font-size: 2rem;
+    color: #5aac43;
+    opacity: 0.7;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Seção de redes sociais */
+.social-section {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInUp 1s ease-out 1.2s both;
+}
+
+.social-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.social-link:hover {
+    border-color: #5aac43;
+    background: rgba(90, 172, 67, 0.2);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(90, 172, 67, 0.3);
+}
+
+.social-link i {
+    font-size: 1.2rem;
+}
+
+/* Rodapé */
+.footer {
+    text-align: center;
+    animation: fadeInUp 1s ease-out 1.5s both;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: #ffffff;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+/* Animações */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 15px;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+    
+    .countdown-container {
+        gap: 25px; /* espaço entre os itens */
+    }
+    
+    .countdown-circle {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .countdown-number {
+        font-size: 2.2rem;
+    }
+    
+    .countdown-label {
+        font-size: 0.8rem;
+    }
+    
+    .coming-soon-title {
+        font-size: clamp(2rem, 9vw, 3.2rem);
+    }
+    
+    .coming-soon-description {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+    
+    .social-title {
+        font-size: 1.5rem;
+    }
+    
+    .social-icons {
+        gap: 15px;
+    }
+    
+    .social-link {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        width: clamp(90px, 26vw, 140px);
+    }
+    
+    .main-title {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+    
+    .countdown-container {
+        gap: 20px;
+    }
+    
+    .countdown-circle {
+        width: 90px;
+        height: 90px;
+        border-width: 2px;
+    }
+    
+    .countdown-number {
+        font-size: 2rem;
+    }
+    
+    .countdown-label {
+        font-size: 0.7rem;
+    }
+    
+    .coming-soon-title {
+        font-size: clamp(1.8rem, 10vw, 3rem);
+    }
+    
+    .coming-soon-description {
+        font-size: 0.9rem;
+    }
+    
+    .social-title {
+        font-size: 1.3rem;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .social-link i {
+        font-size: 1rem;
+    }
+}
+
+/* Efeitos especiais */
+.countdown-circle::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #5aac43, transparent, #5aac43);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.countdown-circle:hover::before {
+    opacity: 0.7;
+}
+
+/* Melhorias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
